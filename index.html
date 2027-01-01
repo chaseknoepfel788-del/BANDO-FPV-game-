@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bando FPV</title>
+<meta name="description" content="Bando FPV is a free FPV drone game for Windows. Fly nine maps, build your own drone and build your own maps.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#b3261e;--deep:#8d1a14;--sky:#1f5f99;--ink:#14191e;--tar:#1b2126;--paper:#fff;--stack:repeating-linear-gradient(180deg,#b3261e 0 72px,#f3f1ec 72px 144px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2{font-family:"Saira Stencil One",Saira,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,92px)}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:20px;line-height:1.25;margin:0 0 4px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb35c;outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px 26px;padding:8px max(4vw,16px);background:var(--tar);color:#fff}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.name{gap:12px;margin-right:auto;font:400 22px/1 "Saira Stencil One",Saira,Impact,sans-serif}
+.name img{width:36px;height:36px}
+
+.hero{display:grid;grid-template-columns:minmax(0,40fr) clamp(36px,5vw,84px) minmax(0,60fr);min-height:min(780px,calc(100vh - 60px));background:var(--red);color:#fff}
+.pitch{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:44px clamp(20px,3vw,52px) 44px max(4vw,16px)}
+.pitch p{font-size:20px;line-height:1.45}
+.pole{background:linear-gradient(90deg,#0007,#0000 30%,#fff3 52%,#0000 70%,#0008),var(--stack)}
+.view{background:url(img/hero.jpg) 80% 50%/cover}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:12px;align-self:flex-start;min-height:60px;padding:12px 28px;background:#fff;color:var(--ink);font-size:20px;font-weight:700;text-decoration:none;border-radius:4px}
+.get:hover{background:#ffe3c9}
+.get svg{width:24px;height:24px;flex:none}
+.get[aria-disabled=true]{background:#f0cfcb;color:#4a1612;cursor:default}
+.small{font-size:15px}
+
+section{padding:clamp(48px,7vw,96px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.in>p{margin-top:14px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
+.maps img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:12px}
+.maps p{font-size:16px}
+
+.drones{background:var(--sky);color:#fff}
+.hangar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px;margin-top:40px}
+.hangar div{display:flex;flex-direction:column}
+.hangar img{width:100%;height:150px;object-fit:contain;object-position:50% 100%;margin-bottom:16px;filter:drop-shadow(0 14px 10px #0005)}
+.hangar p{font-size:16px}
+
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
+.more img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:12px}
+.more p{font-size:16px}
+.note{margin-top:34px!important;padding-top:22px;border-top:2px solid var(--ink);max-width:none}
+
+.how{background:#e9eef2}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(28px,6vw,90px);margin:34px 0 0;padding:0;list-style:none}
+.keys li{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;border-bottom:1px solid #b9c5cf;padding-bottom:10px}
+.keys span{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+kbd{font:600 15px/1 Saira,"Segoe UI",sans-serif;background:var(--ink);color:#fff;border-radius:4px;padding:9px 11px;white-space:nowrap}
+
+.load{background:var(--red);color:#fff}
+.load .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,90px)}
+.load .box{display:flex;flex-direction:column;gap:20px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:4px 0 0}
+dt{font-weight:700}dd{margin:0}
+ol{margin:0;padding-left:1.3em}ol li{padding-left:6px;margin-bottom:14px}
+.sum{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#ffe2df}
+.stripe{height:44px;background:repeating-linear-gradient(90deg,#b3261e 0 72px,#f3f1ec 72px 144px)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:30px max(4vw,16px);background:var(--tar);color:#dfe5ea;font-size:15px}
+footer a{display:flex;align-items:center;min-height:44px}
+footer span{margin-right:auto}
+
+@media(max-width:980px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}.hangar{grid-template-columns:repeat(6,minmax(0,1fr))}.hangar div{grid-column:span 2}.hangar div:nth-child(n+4){grid-column:span 3}.load .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}.view{order:-2;aspect-ratio:4/3;background:url(img/hero-small.jpg) 50% 50%/cover}.pole{order:-1;height:26px;background:repeating-linear-gradient(90deg,#b3261e 0 48px,#f3f1ec 48px 96px)}.pitch{padding:30px 16px 40px}.get{align-self:stretch}
+.more,.keys{grid-template-columns:minmax(0,1fr)}header{gap:0 18px}header .opt{display:none}}
+@media(max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}.hangar div,.hangar div:nth-child(n+4){grid-column:span 6}.hangar img{height:170px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="name" href="#top"><img src="img/icon-64.png" alt="">Bando FPV</a>
+  <a class="opt" href="#maps">Maps</a>
+  <a class="opt" href="#drones">Drones</a>
+  <a class="opt" href="#controls">Controls</a>
+  <a href="#download">Download</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="pitch">
+    <h1>Bando FPV</h1>
+    <p>A free FPV drone game for Windows. Dive down smokestacks, chase drift cars and thread abandoned buildings, with flight physics based on real drones.</p>
+    <a class="get" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Windows</span></a>
+    <p class="small">Version 1.0, 518 MB, Windows 10 or 11 (64-bit)</p>
+  </div>
+  <div class="pole" aria-hidden="true"></div>
+  <div class="view" role="img" aria-label="A purple and red drone flying past an abandoned brick factory with tall smokestacks and snowy mountains behind it"></div>
+</div>
+
+<section id="maps"><div class="in">
+  <h2>Nine maps to fly</h2>
+  <p>Pick one in the Maps tab. Every map has tight gaps to fly through.</p>
+  <div class="maps">
+    <div><img src="img/factory.jpg" alt="Brick factory with smokestacks, seen from the air" loading="lazy"><h3>Abandoned Factory</h3><p>Dive down three smokestacks and drop through the holes in the roof.</p></div>
+    <div><img src="img/drift-track.jpg" alt="Two drift cars sliding through a corner" loading="lazy"><h3>Drift Track</h3><p>Follow six drift cars through their smoke on a mountain circuit at sunset.</p></div>
+    <div><img src="img/smokestack-valley.jpg" alt="Valley with five smokestacks, a cooling tower and a crane" loading="lazy"><h3>Smokestack Valley</h3><p>Five stacks, a cooling tower, a hollow pipeline and a bridge over a lake.</p></div>
+    <div><img src="img/farm.jpg" alt="Railway station with a passenger train and graffiti wagons" loading="lazy"><h3>Hollow Creek Farm</h3><p>Old barns, silos and a working station. Land on a train, or walk on and ride it.</p></div>
+    <div><img src="img/water-park.jpg" alt="Abandoned water park with an orange tube slide" loading="lazy"><h3>Pelican Falls Water Park</h3><p>Fly down the tube slides and through the empty wave pool.</p></div>
+    <div><img src="img/karting.jpg" alt="Indoor go-kart track with a kart racing" loading="lazy"><h3>Night Loop Karting</h3><p>Ten karts race round an indoor track while you thread the roof beams.</p></div>
+    <div><img src="img/dead-mall.jpg" alt="Dark empty shopping mall with broken escalators" loading="lazy"><h3>Evergate Dead Mall</h3><p>Drop in through the skylights and dive into the flooded cellar.</p></div>
+    <div><img src="img/skate-park.jpg" alt="Skate park under a concrete bridge with spray paint murals" loading="lazy"><h3>Overpass Skate Park</h3><p>Bowls, a full pipe and a mega ramp, with spray paint and skaters.</p></div>
+    <div><img src="img/snow-resort.jpg" alt="Skiers beside a chairlift station" loading="lazy"><h3>Whitepeak Snow Resort</h3><p>Chase skiers downhill, then fly up beside the moving chairlift.</p></div>
+  </div>
+</div></section>
+
+<section class="drones" id="drones"><div class="in">
+  <h2>Three sizes of drone to build</h2>
+  <p>Swap the frame, motors, props and camera in the Workshop. Every part changes the weight, speed and battery life.</p>
+  <div class="hangar">
+    <div><img src="img/drone-five.png" alt="Black and orange 5 inch drone with a camera on top"><h3>5 inch</h3><p>The all-rounder. The starting build tops out at about 150 km/h.</p></div>
+    <div><img src="img/drone-three.png" alt="Small black drone with purple props"><h3>3 inch</h3><p>Smaller and lighter, for tighter gaps.</p></div>
+    <div><img src="img/drone-whoop.png" alt="Tiny blue drone with rings around its props"><h3>Tiny whoop</h3><p>Rings around the props, made for flying indoors.</p></div>
+    <div><img src="img/drone-blossom.png" alt="White and pink drone"><h3>Blossom</h3><p>A much stronger drone in white and pink. Shown in the Shop at $2, not on sale yet.</p></div>
+    <div><img src="img/drone-nightfang.png" alt="Purple and red drone"><h3>Nightfang</h3><p>A much stronger drone in purple and red. Shown in the Shop at $2, not on sale yet.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>More to do than fly</h2>
+  <div class="more">
+    <div><img src="img/on-foot.jpg" alt="A player with an orange backpack walking towards the factory" loading="lazy"><h3>Walk the map first</h3><p>Start on foot, take the drone out of your backpack, put your goggles on and fly.</p></div>
+    <div><img src="img/map-builder.jpg" alt="The Map Builder with parts on the left and a built yard" loading="lazy"><h3>Build your own maps</h3><p>Place walls, pipes, stacks, cars and gates in the Map Builder, then test fly it.</p></div>
+    <div><img src="img/workshop.jpg" alt="The Workshop with a drone on the bench and its numbers" loading="lazy"><h3>Make it yours</h3><p>Pick your goggles and clothes, then give your drone lights, trails or a traffic cone.</p></div>
+  </div>
+  <p class="note"><b>Fly with friends:</b> up to 8 pilots on the same Wi-Fi or home network. One person hosts and the others type in the address shown on the host's screen. <b>VR:</b> there is a VR mode for PC headsets, but it hasn't been tried on a real headset yet.</p>
+</div></section>
+
+<section class="how" id="controls"><div class="in">
+  <h2>Controls</h2>
+  <p>You can change every key in Settings. Game controllers and RC radios with USB work too, and you set them up in the Controller tab.</p>
+  <ul class="keys">
+    <li>Start the motors<span><kbd>Space</kbd></span></li>
+    <li>Throttle up and down<span><kbd>W</kbd><kbd>S</kbd></span></li>
+    <li>Turn left and right<span><kbd>A</kbd><kbd>D</kbd></span></li>
+    <li>Lean the drone<span><kbd>Mouse</kbd><kbd>Arrow keys</kbd></span></li>
+    <li>Switch acro and self-level<span><kbd>M</kbd></span></li>
+    <li>Change view<span><kbd>C</kbd></span></li>
+    <li>Recover after a crash<span><kbd>F</kbd></span></li>
+    <li>Restart from the pad<span><kbd>R</kbd></span></li>
+    <li>Backpack off or on<span><kbd>B</kbd></span></li>
+    <li>Pick up or put down<span><kbd>E</kbd></span></li>
+    <li>Goggles on or off<span><kbd>G</kbd></span></li>
+    <li>Run<span><kbd>Left Shift</kbd></span></li>
+  </ul>
+</div></section>
+
+<div class="stripe" aria-hidden="true"></div>
+<section class="load" id="download"><div class="in">
+  <div class="box">
+    <h2>Download the game</h2>
+    <a class="get" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Windows</span></a>
+    <dl>
+      <dt>Version</dt><dd>1.0</dd>
+      <dt>Download</dt><dd>518 MB zip file</dd>
+      <dt>Disk space</dt><dd>1.4 GB once unpacked</dd>
+      <dt>Windows</dt><dd>10 or 11, 64-bit</dd>
+      <dt>Graphics</dt><dd>A graphics card with DirectX 11. Made and tested on an RTX 3060. On a slower PC, pick Fast in Settings, Graphics.</dd>
+    </dl>
+    <p class="sum">SHA-256 of the zip, to check that your download is the real one: f93c3811eeebec2611cadb3d61e1656967e228b3ef51c89c588bca8304110543</p>
+  </div>
+  <div class="box">
+    <h3>How to install it</h3>
+    <ol>
+      <li>Right-click the zip and choose <b>Extract All</b>. The game won't start from inside the zip.</li>
+      <li>Open the <b>Bando FPV</b> folder and double-click <b>Bando FPV.exe</b>.</li>
+      <li>Windows may say "Windows protected your PC", because the game doesn't have a paid signing certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>If you host a multiplayer game, Windows asks about the firewall. Allow private networks.</li>
+    </ol>
+    <p>To remove the game, delete the folder. To update it, download the new version and replace the folder. Your settings and maps are kept.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><span>Bando FPV, version 1.0. Made with Unity.</span><a href="#maps">Maps</a><a href="#controls">Controls</a><a href="#top">Back to top</a></footer>
+</body>
+</html>
