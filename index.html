@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bando FPV</title>
-<meta name="description" content="Bando FPV is a free FPV drone game for Windows and VR headsets. Fly nine maps, build your own drone and build your own maps.">
+<meta name="description" content="Bando FPV is a free FPV drone game for Windows. Fly nine maps, build your own drone and build your own maps.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600;700&display=swap">
@@ -60,7 +60,7 @@ section{padding:clamp(48px,7vw,96px) max(4vw,16px)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,76px);margin-top:36px}
 .ways img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:18px}
 .ways h3{font-size:24px}.ways ol{margin-top:16px}.ways p{margin-top:8px}
-.get.dark{min-height:52px;margin:6px 0 2px;background:var(--ink);color:#fff;font-size:18px}.get.dark:hover{background:#33404c}
+
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
 .more img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:12px}
 .more p{font-size:16px}
@@ -98,8 +98,7 @@ footer span{margin-right:auto}
   <a class="opt" href="#maps">Maps</a>
   <a class="opt" href="#drones">Drones</a>
   <a class="opt" href="#shop">Shop</a>
-  <a class="opt" href="#vr">VR</a>
-  <a class="opt" href="#controls">Controls</a>
+    <a class="opt" href="#controls">Controls</a>
   <a href="#download">Download</a>
 </header>
 
@@ -109,7 +108,7 @@ footer span{margin-right:auto}
     <h1>Bando FPV</h1>
     <p>A free FPV drone game for Windows. Dive down smokestacks, chase drift cars and thread abandoned buildings, with flight physics based on real drones.</p>
     <a class="get" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Windows</span></a>
-    <p class="small">Version 1.3, 518 MB, Windows 10 or 11 (64-bit). Plays on your monitor or in a VR headset. There is a <a href="#vr">Quest app</a> too.</p>
+    <p class="small">Version 1.3, 518 MB, Windows 10 or 11 (64-bit). Plays on your monitor.</p>
   </div>
   <div class="pole" aria-hidden="true"></div>
   <div class="view" role="img" aria-label="A purple and red drone flying past an abandoned brick factory with tall smokestacks and snowy mountains behind it"></div>
@@ -171,33 +170,6 @@ footer span{margin-right:auto}
   <p class="note"><b>Fly with friends:</b> up to 8 pilots, online. One person clicks HOST and sends the others the game code on their screen. Everyone needs version 1.1 or newer. Online games run through Unity's servers, which give your game a guest account without a name or email.</p>
 </div></section>
 
-<section class="vr" id="vr"><div class="in">
-  <h2>Play it in VR</h2>
-  <p>Everything is in 3D around you. Walk the maps, take the drone out of your backpack with your own hands and pull the goggles over your eyes. Then you sit inside the drone and can look around while you fly. The horizon stays level, which is easier on your stomach, and you can change that in Settings. <b>VR is new and hasn't been tried on a real headset yet.</b></p>
-  <div class="ways">
-    <div><img src="img/vr-foot.jpg" alt="View through a VR headset: your own arm holding a drone above an open backpack" loading="lazy">
-      <h3>With a PC</h3><p>For SteamVR headsets, and for a Quest connected with Meta Link or Virtual Desktop. This has the best graphics.</p>
-      <ol>
-        <li>Connect your headset to the PC and start its app.</li>
-        <li><a href="#download">Download the Windows game</a> and unpack it.</li>
-        <li>Open the <b>Bando FPV</b> folder and double-click <b>Start in VR.bat</b>.</li>
-      </ol>
-    </div>
-    <div><img src="img/vr-quest.jpg" alt="The Quest version: a launch pad in Smokestack Valley with two smokestacks and a crane behind it" loading="lazy">
-      <h3>On a Quest, without a PC</h3><p>An early test version for Quest 2, Pro, 3 and 3S, with simpler graphics. Big maps may run slowly.</p>
-      <a class="get dark" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Quest.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Quest, 407 MB</span></a>
-      <ol>
-        <li>Turn on developer mode for your Quest in the <b>Meta Horizon</b> phone app. Meta only allows this for people of 18 or older with a <a href="https://developers.meta.com/horizon/documentation/android-apps/enable-developer-mode">verified developer account</a>.</li>
-        <li>Install <a href="https://sidequestvr.com/setup-howto">SideQuest</a> on a PC and connect the Quest with a USB cable. Put the headset on and allow the connection.</li>
-        <li>If you have version 1.2 on your Quest, uninstall it first. The new version can't replace it.</li>
-<li>Drag <b>Bando-FPV-Quest.apk</b> onto the SideQuest window.</li>
-        <li>Find <b>Bando FPV</b> in your app library on the Quest. Look under unknown sources if you don't see it.</li>
-      </ol>
-      <p>Drones are sold in the PC game only.</p>
-    </div>
-  </div>
-</div></section>
-
 <section class="how" id="controls"><div class="in">
   <h2>Controls</h2>
   <p>You can change every key in Settings. Game controllers and RC radios with USB work too, and you set them up in the Controller tab.</p>
@@ -229,13 +201,13 @@ footer span{margin-right:auto}
       <dt>Windows</dt><dd>10 or 11, 64-bit</dd>
       <dt>Graphics</dt><dd>A graphics card with DirectX 11. Made and tested on an RTX 3060. On a slower PC, pick Fast in Settings, Graphics.</dd>
     </dl>
-    <p class="sum">SHA-256, to check that your download is the real one. Windows zip: 3c6741714515189778418b6e5d1af30aacbd9d7497072e6c1d73fe204b06e5df Quest app: 223305bb2bec90d92583bfa62bf25697f9235b5778a522682a2e8c7fc226766a</p>
+    <p class="sum">SHA-256, to check that your download is the real one. Windows zip: 3c6741714515189778418b6e5d1af30aacbd9d7497072e6c1d73fe204b06e5df</p>
   </div>
   <div class="box">
     <h3>How to install it</h3>
     <ol>
       <li>Right-click the zip and choose <b>Extract All</b>. The game won't start from inside the zip.</li>
-      <li>Open the <b>Bando FPV</b> folder and double-click <b>Bando FPV.exe</b>. To play in a headset, use <b>Start in VR.bat</b> instead.</li>
+      <li>Open the <b>Bando FPV</b> folder and double-click <b>Bando FPV.exe</b>.</li>
       <li>Windows may say "Windows protected your PC", because the game doesn't have a paid signing certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
       <li>Online games need nothing extra. If you host with <b>SAME WI-FI ONLY</b>, Windows may ask about the firewall. Allow private networks.</li>
     </ol>
@@ -244,6 +216,6 @@ footer span{margin-right:auto}
 </div></section>
 </main>
 
-<footer><span>Bando FPV, version 1.3. Made with Unity.</span><a href="#maps">Maps</a><a href="#shop">Shop</a><a href="#vr">VR</a><a href="#controls">Controls</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
+<footer><span>Bando FPV, version 1.3. Made with Unity.</span><a href="#maps">Maps</a><a href="#shop">Shop</a><a href="#controls">Controls</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
