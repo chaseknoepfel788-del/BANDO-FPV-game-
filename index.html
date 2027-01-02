@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bando FPV</title>
-<meta name="description" content="Bando FPV is a free FPV drone game for Windows. Fly nine maps, build your own drone and build your own maps.">
+<meta name="description" content="Bando FPV is a free FPV drone game for Windows. Race on nine maps, build your own drone and maps, and fly with friends.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600;700&display=swap">
@@ -96,7 +96,8 @@ footer span{margin-right:auto}
 <header>
   <a class="name" href="#top"><img src="img/icon-64.png" alt="">Bando FPV</a>
   <a class="opt" href="#maps">Maps</a>
-  <a class="opt" href="#drones">Drones</a>
+  <a class="opt" href="#races">Races</a>
+<a class="opt" href="#drones">Drones</a>
   <a class="opt" href="#shop">Shop</a>
     <a class="opt" href="#controls">Controls</a>
   <a href="#download">Download</a>
@@ -108,7 +109,7 @@ footer span{margin-right:auto}
     <h1>Bando FPV</h1>
     <p>A free FPV drone game for Windows. Dive down smokestacks, chase drift cars and thread abandoned buildings, with flight physics based on real drones.</p>
     <a class="get" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Windows</span></a>
-    <p class="small">Version 1.4, 518 MB, Windows 10 or 11 (64-bit). Plays on your monitor.</p>
+    <p class="small">Version 1.5, 530 MB, Windows 10 or 11 (64-bit). Plays on your monitor.</p>
   </div>
   <div class="pole" aria-hidden="true"></div>
   <div class="view" role="img" aria-label="A purple and red drone flying past an abandoned brick factory with tall smokestacks and snowy mountains behind it"></div>
@@ -132,7 +133,7 @@ footer span{margin-right:auto}
 
 <section class="drones" id="drones"><div class="in">
   <h2>Three sizes of drone to build</h2>
-  <p>Swap the frame, motors, props and camera in the Workshop. Every part changes the weight, speed and battery life.</p>
+  <p>Swap the frame, motors, props and camera in the Workshop. Every part changes the weight, speed and battery life. You start with a full set for each size, and earn more parts with missions and races.</p>
   <div class="hangar">
     <div><img src="img/drone-five.png" alt="Black and orange 5 inch drone with a camera on top"><h3>5 inch</h3><p>The all-rounder. The starting build tops out at about 150 km/h.</p></div>
     <div><img src="img/drone-three.png" alt="Small black drone with purple props"><h3>3 inch</h3><p>Smaller and lighter, for tighter gaps.</p></div>
@@ -160,6 +161,16 @@ footer span{margin-right:auto}
   </div>
 </div></section>
 
+<section id="races"><div class="in">
+<h2>Race, or race yourself</h2>
+<p>Turn RACE on in the Maps tab. It works on all nine maps, and on your own maps with three gates or more.</p>
+<div class="more">
+<div><img src="img/race.jpg" alt="Drones racing towards a checkered gate, with the place and lap at the top" loading="lazy"><h3>Four ways to race</h3><p>Circuit is first over the line. In Knockout, the last one each lap is out. Time trial races your own best lap, and in Gate rush every gate buys you time.</p></div>
+<div><img src="img/missions.jpg" alt="List of missions with the credits each one earns" loading="lazy"><h3>Missions earn parts</h3><p>Finish 20 missions and win races to earn credits for frames, motors, props and cameras. Credits are game money. You can't buy them.</p></div>
+<div><img src="img/chat.jpg" alt="Two players chatting while they fly" loading="lazy"><h3>Talk while you fly</h3><p>In online games you can type to each other, or hold T to talk. You can mute anyone, and turn voice chat off.</p></div>
+<div><img src="img/early.jpg" alt="A pilot with an early access tag above their head" loading="lazy"><h3>Early access tag</h3><p>Start the game for the first time before January 6, 2027 at 10:40 PM (UTC-7), and an EARLY ACCESS tag stays above you and your drone for good.</p></div>
+</div>
+</div></section>
 <section><div class="in">
   <h2>More to do than fly</h2>
   <div class="more">
@@ -168,7 +179,7 @@ footer span{margin-right:auto}
     <div><img src="img/workshop.jpg" alt="The Workshop with a drone on the bench and its numbers" loading="lazy"><h3>Make it yours</h3><p>Pick your goggles and clothes, then give your drone lights, trails or a traffic cone.</p></div>
 <div><img src="img/recording.jpg" alt="Flying towards the factory with a red recording tab on the right edge" loading="lazy"><h3>Record your flights</h3><p>Press V while you fly to film it, with sound, as a normal MP4 video. Watch your videos in the game.</p></div>
   </div>
-  <p class="note"><b>Fly with friends:</b> up to 8 pilots, online. One person clicks HOST and sends the others the game code on their screen. Everyone needs version 1.1 or newer. Online games run through Unity's servers, which give your game a guest account without a name or email.</p>
+  <p class="note"><b>Fly with friends:</b> up to 8 pilots, online. One person clicks HOST and sends the others the game code on their screen. Everyone needs version 1.5, and the host can start races for the whole group. Online games run through Unity's servers, which give your game a guest account without a name or email.</p>
 </div></section>
 
 <section class="how" id="controls"><div class="in">
@@ -182,8 +193,10 @@ footer span{margin-right:auto}
     <li>Switch acro and self-level<span><kbd>M</kbd></span></li>
     <li>Change view<span><kbd>C</kbd></span></li>
     <li>Recover after a crash<span><kbd>F</kbd></span></li>
-    <li>Restart from the pad<span><kbd>R</kbd></span></li>
+    <li>Restart, or back to the last gate<span><kbd>R</kbd></span></li>
     <li>Record a video<span><kbd>V</kbd></span></li>
+<li>Type a message online<span><kbd>Enter</kbd></span></li>
+<li>Hold to talk online<span><kbd>T</kbd></span></li>
 <li>Backpack off or on<span><kbd>B</kbd></span></li>
     <li>Pick up or put down<span><kbd>E</kbd></span></li>
     <li>Goggles on or off<span><kbd>G</kbd></span></li>
@@ -197,13 +210,13 @@ footer span{margin-right:auto}
     <h2>Download the game</h2>
     <a class="get" href="https://github.com/chaseknoepfel788-del/BANDO-FPV-game-/releases/latest/download/Bando-FPV-Windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span>Download for Windows</span></a>
     <dl>
-      <dt>Version</dt><dd>1.4</dd>
-      <dt>Download</dt><dd>518 MB zip file</dd>
-      <dt>Disk space</dt><dd>1.3 GB once unpacked</dd>
+      <dt>Version</dt><dd>1.5</dd>
+      <dt>Download</dt><dd>530 MB zip file</dd>
+      <dt>Disk space</dt><dd>1.4 GB once unpacked</dd>
       <dt>Windows</dt><dd>10 or 11, 64-bit</dd>
       <dt>Graphics</dt><dd>A graphics card with DirectX 11. Made and tested on an RTX 3060. On a slower PC, pick Fast in Settings, Graphics.</dd>
     </dl>
-    <p class="sum">SHA-256, to check that your download is the real one. Windows zip: 65dcbd0e672200443fea81eaddc809c8af483ed7316a13b726bea7320965b4d0</p>
+    <p class="sum">SHA-256, to check that your download is the real one. Windows zip: 7368117601784f1e2acc682ce8c804baffd739be551490d5b04553fcdd42512d</p>
   </div>
   <div class="box">
     <h3>How to install it</h3>
@@ -213,11 +226,11 @@ footer span{margin-right:auto}
       <li>Windows may say "Windows protected your PC", because the game doesn't have a paid signing certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
       <li>Online games need nothing extra. If you host with <b>SAME WI-FI ONLY</b>, Windows may ask about the firewall. Allow private networks.</li>
     </ol>
-    <p>To remove the game, delete the folder. To update it, download the new version and replace the folder. Your settings and maps are kept.</p>
+    <p>To remove the game, delete the folder. To update it, download the new version and replace the folder. Your settings, maps and credits are kept.</p>
   </div>
 </div></section>
 </main>
 
-<footer><span>Bando FPV, version 1.4. Made with Unity.</span><a href="#maps">Maps</a><a href="#shop">Shop</a><a href="#controls">Controls</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
+<footer><span>Bando FPV, version 1.5. Made with Unity.</span><a href="#maps">Maps</a><a href="#shop">Shop</a><a href="#controls">Controls</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
